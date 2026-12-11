@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Depends;
 use App\Notifications\ResetPassword;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -65,7 +66,7 @@ class PasswordResetTest extends TestCase
         Notification::assertSentTimes(ResetPassword::class, 1);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_reset_password_email_sent_after_requested')]
+    #[Depends('test_reset_password_email_sent_after_requested')]
     public function test_reset_password_email_contains_link_to_reset_password()
     {
         Notification::fake();
@@ -80,7 +81,7 @@ class PasswordResetTest extends TestCase
         });
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_reset_password_email_contains_link_to_reset_password')]
+    #[Depends('test_reset_password_email_contains_link_to_reset_password')]
     public function test_reset_password_link_from_email_provides_access_to_reset_password()
     {
         Notification::fake();
@@ -96,7 +97,7 @@ class PasswordResetTest extends TestCase
         });
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_reset_password_email_contains_link_to_reset_password')]
+    #[Depends('test_reset_password_email_contains_link_to_reset_password')]
     public function test_reset_password_works()
     {
         Notification::fake();
@@ -117,7 +118,7 @@ class PasswordResetTest extends TestCase
         });
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_reset_password_works')]
+    #[Depends('test_reset_password_works')]
     public function test_password_reset_event_fires_on_password_reset()
     {
         Event::fake();

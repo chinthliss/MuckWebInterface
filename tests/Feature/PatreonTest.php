@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Depends;
 use App\Payment\PatreonManager;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Notification;
@@ -53,7 +54,7 @@ class PatreonTest extends TestCase
             "Total cents rewarded should match total cents support.");
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_rewards_process_correctly')]
+    #[Depends('test_rewards_process_correctly')]
     public function test_rewards_do_not_process_when_disabled()
     {
         Config::set('app.process_automated_payments', false);

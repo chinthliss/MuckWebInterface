@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Depends;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
@@ -41,7 +42,7 @@ class PasswordChangeTest extends TestCase
         $this->assertTrue(auth()->guard()->getProvider()->validateCredentials($user, ['password' => 'newpassword']));
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_change_password_works')]
+    #[Depends('test_change_password_works')]
     public function test_change_password_throws_password_reset_event()
     {
         Event::fake();

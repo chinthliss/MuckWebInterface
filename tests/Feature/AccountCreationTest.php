@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Depends;
 use App\Notifications\VerifyEmail;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
@@ -133,7 +134,7 @@ class AccountCreationTest extends TestCase
         $this->assertEmpty($user->getRememberToken());
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_create_account_with_valid_credentials')]
+    #[Depends('test_can_create_account_with_valid_credentials')]
     public function test_new_account_has_timestamps()
     {
         $this->json('POST', route('auth.create', [
@@ -145,7 +146,7 @@ class AccountCreationTest extends TestCase
         $this->assertNotNull($user->getUpdatedAt());
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_create_account_with_valid_credentials')]
+    #[Depends('test_can_create_account_with_valid_credentials')]
     public function test_referred_account_has_referral_set()
     {
         $accountToRefer = UserFactory::create();
@@ -168,7 +169,7 @@ class AccountCreationTest extends TestCase
         $this->assertEquals(1, $accountToRefer->getReferralCount());
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_create_account_with_valid_credentials')]
+    #[Depends('test_can_create_account_with_valid_credentials')]
     public function test_registered_and_login_event_fires_on_success()
     {
         Event::fake();

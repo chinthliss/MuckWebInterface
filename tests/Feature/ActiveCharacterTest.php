@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Depends;
 use App\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -45,7 +46,7 @@ class ActiveCharacterTest extends TestCase
         $response->assertSee('<meta name="character-dbref" content="1234">', false);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_saving_active_character_works')]
+    #[Depends('test_saving_active_character_works')]
     public function test_saving_does_not_save_invalid_character()
     {
         $this->seed();
@@ -106,7 +107,7 @@ class ActiveCharacterTest extends TestCase
         $response->assertRedirect(route('multiplayer.character.required'));
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_page_that_requires_character_shows_prompt_to_select_character')]
+    #[Depends('test_page_that_requires_character_shows_prompt_to_select_character')]
     public function test_redirected_to_intended_page_after_character_selection()
     {
         $this->seed();

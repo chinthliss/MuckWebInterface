@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Depends;
 use App\AccountNotificationManager;
 use App\Notifications\MuckWebInterfaceNotification;
 use App\User;
@@ -67,7 +68,7 @@ class AccountNotificationTest extends TestCase
         $this->assertEquals(1, $count);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_user_gets_notification')]
+    #[Depends('test_user_gets_notification')]
     public function testUserDoesNotGetAnotherUsersNotifications()
     {
         $user = UserFactory::create();
@@ -78,7 +79,7 @@ class AccountNotificationTest extends TestCase
         $this->assertCount(0, $notifications);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_user_gets_notification')]
+    #[Depends('test_user_gets_notification')]
     public function test_user_does_not_get_game_specific_notifications_from_another_game()
     {
         $user = UserFactory::create();
@@ -88,7 +89,7 @@ class AccountNotificationTest extends TestCase
         $this->assertCount(0, $notifications);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_user_gets_notification')]
+    #[Depends('test_user_gets_notification')]
     public function test_user_can_delete_notification()
     {
         $user = UserFactory::create();
@@ -116,7 +117,7 @@ class AccountNotificationTest extends TestCase
         $this->assertCount(0, $notifications, 'All notifications were not deleted');
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_user_can_delete_all_notifications')]
+    #[Depends('test_user_can_delete_all_notifications')]
     public function test_deleting_all_user_notifications_does_not_delete_unseen_notifications()
     {
         $user = UserFactory::create();
@@ -133,7 +134,7 @@ class AccountNotificationTest extends TestCase
         $this->assertCount(1, $notifications, 'All notifications were deleted');
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_user_can_delete_notification')]
+    #[Depends('test_user_can_delete_notification')]
     public function test_user_can_not_delete_other_users_notification()
     {
         $user = UserFactory::create();
@@ -150,7 +151,7 @@ class AccountNotificationTest extends TestCase
         $this->assertCount(1, $notifications);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_user_can_delete_all_notifications')]
+    #[Depends('test_user_can_delete_all_notifications')]
     public function test_user_can_not_delete_all_other_users_notifications()
     {
         $user = UserFactory::create();
@@ -165,7 +166,7 @@ class AccountNotificationTest extends TestCase
         $this->assertCount(1, $notifications);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_user_gets_notification')]
+    #[Depends('test_user_gets_notification')]
     public function test_muck_notification_event_sends_after_notification()
     {
         Event::fake();

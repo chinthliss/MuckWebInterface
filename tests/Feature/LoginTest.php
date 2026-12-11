@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Depends;
 use Illuminate\Auth\Events\Attempting;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
@@ -84,7 +85,7 @@ class LoginTest extends TestCase
         $this->assertGuest();
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_login_with_correct_credentials')]
+    #[Depends('test_can_login_with_correct_credentials')]
     public function test_login_sets_remember_token()
     {
         $user = UserFactory::create();
@@ -98,7 +99,7 @@ class LoginTest extends TestCase
         $this->assertNotNull($user->getRememberToken(), "Remember token was not set.");
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_login_with_correct_credentials')]
+    #[Depends('test_can_login_with_correct_credentials')]
     public function test_login_does_not_set_remember_token_if_opted_out()
     {
         $user = UserFactory::create();
@@ -113,7 +114,7 @@ class LoginTest extends TestCase
         $this->assertNull($user->getRememberToken(), "Remember token was set.");
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_login_with_correct_credentials')]
+    #[Depends('test_can_login_with_correct_credentials')]
     public function test_login_redirect_returns_to_originally_intended_page()
     {
         $this->get(route('account'));
@@ -152,7 +153,7 @@ class LoginTest extends TestCase
         $response->assertRedirect(route('welcome'));
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_login_with_correct_credentials')]
+    #[Depends('test_can_login_with_correct_credentials')]
     public function test_can_not_use_alternative_email_to_login()
     {
         $user = UserFactory::create(['alternativeEmails' => true]);
@@ -211,7 +212,7 @@ class LoginTest extends TestCase
         $this->assertGuest();
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_login_with_correct_credentials')]
+    #[Depends('test_can_login_with_correct_credentials')]
     public function test_login_and_attempting_events_fire_on_login()
     {
         Event::fake();
@@ -225,7 +226,7 @@ class LoginTest extends TestCase
         Event::assertDispatchedTimes(Login::class, 1);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_login_with_correct_credentials')]
+    #[Depends('test_can_login_with_correct_credentials')]
     public function test_failed_event_fires_on_failed_login()
     {
         Event::fake();
@@ -238,7 +239,7 @@ class LoginTest extends TestCase
         Event::assertDispatchedTimes(Failed::class, 1);
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_can_logout')]
+    #[Depends('test_can_logout')]
     public function test_logout_event_fires_on_logout()
     {
         Event::fake();

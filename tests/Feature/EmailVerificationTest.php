@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Depends;
 use App\Notifications\VerifyEmail;
 use App\User;
 use Illuminate\Auth\Events\Verified;
@@ -153,7 +154,7 @@ class EmailVerificationTest extends TestCase
         });
     }
 
-    #[\PHPUnit\Framework\Attributes\Depends('test_new_user_is_verified_after_using_link')]
+    #[Depends('test_new_user_is_verified_after_using_link')]
     public function test_verification_event_fires_on_verification()
     {
         Notification::fake();
