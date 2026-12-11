@@ -44,6 +44,7 @@ class WebsocketFaker extends Command
         ]);
         $process->setTimeout(null);
         $process->run(function ($type, $buffer): void {
+            $buffer = rtrim($buffer, "\n");
             if (Process::ERR === $type) {
                 $this->error($buffer);
             } else {
