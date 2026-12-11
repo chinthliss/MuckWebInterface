@@ -5,7 +5,7 @@
     "author": "Chinthliss",
     "type": "module",
     "scripts": {
-        "dev": "vite",
+        "dev": "concurrently \"vite\" \"php artisan websocket:serve\"",
         "build": "vite build"
     },
     "devDependencies": {
@@ -13,6 +13,7 @@
         "@types/jquery": "^3.5.17",
         "@vitejs/plugin-vue": "^6.0.0",
         "@vue/language-server": "^3.4.1",
+        "concurrently": "^10.1.0",
         "laravel-vite-plugin": "^2.0.0",
         "postcss": "^8.1.14",
         "rollup-plugin-visualizer": "^6.0.0",
