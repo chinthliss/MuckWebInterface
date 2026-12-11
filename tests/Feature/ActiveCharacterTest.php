@@ -45,9 +45,7 @@ class ActiveCharacterTest extends TestCase
         $response->assertSee('<meta name="character-dbref" content="1234">', false);
     }
 
-    /**
-     * @depends test_saving_active_character_works
-     */
+    #[\PHPUnit\Framework\Attributes\Depends('test_saving_active_character_works')]
     public function test_saving_does_not_save_invalid_character()
     {
         $this->seed();
@@ -108,9 +106,7 @@ class ActiveCharacterTest extends TestCase
         $response->assertRedirect(route('multiplayer.character.required'));
     }
 
-    /**
-     * @depends test_page_that_requires_character_shows_prompt_to_select_character
-     */
+    #[\PHPUnit\Framework\Attributes\Depends('test_page_that_requires_character_shows_prompt_to_select_character')]
     public function test_redirected_to_intended_page_after_character_selection()
     {
         $this->seed();

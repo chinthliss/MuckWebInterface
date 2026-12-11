@@ -247,6 +247,13 @@ class User implements Authenticatable, MustVerifyEmail
         return true;
     }
 
+    public function markEmailAsUnverified(): bool
+    {
+        $this->getProvider()->setEmailAsUnverified($this, $this->email->email);
+        $this->email->verifiedAt = null;
+        return true;
+    }
+
     /**
      * Determine if the user has verified their email address.
      * @return bool

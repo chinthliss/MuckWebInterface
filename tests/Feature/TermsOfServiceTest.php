@@ -40,9 +40,7 @@ class TermsOfServiceTest extends TestCase
         $response->assertRedirect(route('auth.terms-of-service'));
     }
 
-    /**
-     * @depends test_user_who_has_not_accepted_terms_of_service_is_redirected
-     */
+    #[\PHPUnit\Framework\Attributes\Depends('test_user_who_has_not_accepted_terms_of_service_is_redirected')]
     public function test_terms_of_service_can_be_accepted()
     {
         $user = UserFactory::create(['notAgreedToTOS' => true]);

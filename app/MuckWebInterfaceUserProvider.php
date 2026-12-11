@@ -312,6 +312,14 @@ class MuckWebInterfaceUserProvider implements UserProvider
         ]);
     }
 
+    public function setEmailAsUnverified(User $user, string $email): void
+    {
+        DB::table('account_emails')->updateOrInsert(
+            ['aid' => $user->id(), 'email' => $email],
+            ['verified_at' => null]
+        );
+    }
+
     /**
      * Sets the user's email.
      * Setting an email always makes it the primary email.

@@ -53,9 +53,7 @@ class PatreonTest extends TestCase
             "Total cents rewarded should match total cents support.");
     }
 
-    /**
-     * @depends test_rewards_process_correctly
-     */
+    #[\PHPUnit\Framework\Attributes\Depends('test_rewards_process_correctly')]
     public function test_rewards_do_not_process_when_disabled()
     {
         Config::set('app.process_automated_payments', false);

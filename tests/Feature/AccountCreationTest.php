@@ -133,9 +133,7 @@ class AccountCreationTest extends TestCase
         $this->assertEmpty($user->getRememberToken());
     }
 
-    /**
-     * @depends test_can_create_account_with_valid_credentials
-     */
+    #[\PHPUnit\Framework\Attributes\Depends('test_can_create_account_with_valid_credentials')]
     public function test_new_account_has_timestamps()
     {
         $this->json('POST', route('auth.create', [
@@ -147,9 +145,7 @@ class AccountCreationTest extends TestCase
         $this->assertNotNull($user->getUpdatedAt());
     }
 
-    /**
-     * @depends test_can_create_account_with_valid_credentials
-     */
+    #[\PHPUnit\Framework\Attributes\Depends('test_can_create_account_with_valid_credentials')]
     public function test_referred_account_has_referral_set()
     {
         $accountToRefer = UserFactory::create();
@@ -172,9 +168,7 @@ class AccountCreationTest extends TestCase
         $this->assertEquals(1, $accountToRefer->getReferralCount());
     }
 
-    /**
-     * @depends test_can_create_account_with_valid_credentials
-     */
+    #[\PHPUnit\Framework\Attributes\Depends('test_can_create_account_with_valid_credentials')]
     public function test_registered_and_login_event_fires_on_success()
     {
         Event::fake();

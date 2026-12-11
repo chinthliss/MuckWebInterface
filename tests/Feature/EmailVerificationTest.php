@@ -84,6 +84,19 @@ class EmailVerificationTest extends TestCase
         $this->assertFalse($user->hasVerifiedEmail());
     }
 
+    public function test_user_can_be_marked_unverified()
+    {
+        $user = UserFactory::create();
+        $user->markEmailAsUnverified();
+
+        $this->assertFalse($user->hasVerifiedEmail());
+        $this->assertDatabaseHas('account_emails', [
+            'aid' => $user->id(),
+            'email' => $user->getEmail(),
+            'verified_at' => null
+        ]);
+    }
+
     public function test_new_user_is_verified_after_using_link()
     {
         Notification::fake();
@@ -140,9 +153,7 @@ class EmailVerificationTest extends TestCase
         });
     }
 
-    /**
-     * @depends test_new_user_is_verified_after_using_link
-     */
+    #[\PHPUnit\Framework\Attributes\Depends('test_new_user_is_verified_after_using_link')]
     public function test_verification_event_fires_on_verification()
     {
         Notification::fake();
