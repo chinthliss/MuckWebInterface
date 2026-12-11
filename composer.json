@@ -5,10 +5,10 @@
     "keywords": ["muck", "laravel", "mwi"],
     "license": "MIT",
     "require": {
-        "php": "^8.2.0",
+        "php": "^8.4.0",
         "ext-imagick": "*",
         "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "^v11.31.0",
+        "laravel/framework": "^12.0",
         "laravel/sanctum": "^v4.3.0",
         "laravel/tinker": "^v2.9.0",
         "patreon/patreon": "^1.0",
