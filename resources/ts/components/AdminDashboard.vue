@@ -4,6 +4,11 @@
     const props = defineProps<{
         links: {
             formEdit: string
+        },
+        versions: {
+            php: string,
+            imagick: string,
+            laravel: string
         }
     }>();
 
@@ -25,6 +30,13 @@
 
 <template>
     <div>
+        <h2>Server Installation Information</h2>
+        <div class="d-flex flex-column flex-lg-row justify-content-lg-between">
+            <div>Php: {{versions.php}}</div>
+            <div>Imagick: {{versions.imagick}}</div>
+            <div>Laravel: {{versions.laravel}}</div>
+        </div>
+        
         <h2>Forms for Review</h2>
         <div v-if="formsForReview.length">
             <div>The following forms are awaiting review:</div>

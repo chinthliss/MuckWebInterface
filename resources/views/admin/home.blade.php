@@ -21,6 +21,7 @@
 
         <admin-dashboard
             :links="{{ json_encode($links) }}"
+            :versions="{{ json_encode($versions) }}"
         ></admin-dashboard>
     </div>
 

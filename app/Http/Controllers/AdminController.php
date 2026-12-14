@@ -14,12 +14,20 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Composer\InstalledVersions;
 
 class AdminController extends Controller
 {
     public function showHome(): View
     {
-        return view('admin.home');
+        $versions = [
+            'php' => 'v' . PHP_VERSION,
+            'imagick' => 'v' . phpversion('imagick') ?: 'Not Installed',
+            'laravel' => InstalledVersions::getPrettyVersion('laravel/framework'),
+        ];
+        return view('admin.home')->with([
+            'versions' => $versions
+        ]);
     }
 
     public function showAccount(string $accountId, AccountHistoryManager $historyManager): View
