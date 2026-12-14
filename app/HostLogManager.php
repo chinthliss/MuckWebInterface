@@ -23,19 +23,16 @@ class HostLogManager
 
         $character = $user->getCharacter();
         $hostname = gethostbyaddr($ip);
-        DB::table('log_hosts')->updateOrInsert(
-            [
-                'host_ip' => $ip,
-                'aid' => $user->id(),
-                'plyr_ref' => $character ? $character->dbref : -1, // To match existing format
-                'game_code' => config('muck.code')
-            ], [
-                'host_name' => $hostname,
-                'plyr_name' => $character?->name,
-                'plyr_tstamp' => $character?->createdTimestamp->timestamp,
-                'tstamp' => Carbon::now()->timestamp
-            ]
-        );
+        DB::table('log_hosts')->upsert([
+            'host_ip' => $ip,
+            'aid' => $user->id(),
+            'plyr_ref' => $character ? $character->dbref : -1, // To match existing format
+            'game_code' => config('muck.code'),
+            'host_name' => $hostname,
+            'plyr_name' => $character?->name,
+            'plyr_tstamp' => $character?->createdTimestamp->timestamp,
+            'tstamp' => Carbon::now()->timestamp
+        ], ['host_ip', 'aid', 'plyr_ref', 'game_code'], ['host_name', 'plyr_name', 'plyr_tstamp', 'tstamp']);
     }
 
     public function getLastTimestampForUser(User $user): ?Carbon
