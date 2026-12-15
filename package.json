@@ -5,7 +5,7 @@
     "author": "Chinthliss",
     "type": "module",
     "scripts": {
-        "dev": "concurrently \"vite\" \"php artisan websocket:serve\"",
+        "dev": "concurrently -n \"vite,  ws\" \"vite\" \"php artisan websocket:serve\"",
         "build": "vite build"
     },
     "devDependencies": {
