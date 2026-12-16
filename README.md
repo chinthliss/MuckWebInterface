@@ -36,7 +36,7 @@ sail artisan view:clear
 ```
 Then use the following to watch during development: `sail npm run dev`
 
-(Optional) The websocket emulator can be run with: `sail artisan websocket:serve` 
+(Optional) The websocket emulator can be run with `sail artisan websocket:serve`, however this is normally ran at the same time as Vite with the 'run dev' script.
 
 ## Updating
 
