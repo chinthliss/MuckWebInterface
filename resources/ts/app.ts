@@ -33,18 +33,18 @@ if (dbref) {
 /**
  * Websocket
  */
-import MwiWebsocket from "muckwebinterface-websocket";
-window.mwiWebsocket = MwiWebsocket;
+import websocket from "muckwebinterface-websocket";
+window.mwiWebsocket = websocket;
 
 if (!mwiWebsocketAuthUrl || !mwiWebsocketUrl)
     console.log("Websocket configuration wasn't set.");
 else {
-    MwiWebsocket.start({
+    websocket.init({
         'authenticationUrl': mwiWebsocketAuthUrl,
         'websocketUrl': mwiWebsocketUrl
     })
 
-    MwiWebsocket.onSystemNotification((message: string) => {
+    websocket.onSystemNotification((message: string) => {
         const content = document.getElementById('modal-site-notice-content');
         const element = document.getElementById('modal-site-notice');
         if (element && content) {
