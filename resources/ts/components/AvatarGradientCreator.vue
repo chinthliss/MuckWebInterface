@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import {onMounted, ref} from "vue";
+import {CSSProperties, onMounted, ref} from "vue";
 import {lex} from "../siteutils";
 
 const props = defineProps<{
@@ -62,7 +62,7 @@ const maybeReorderSteps = () => {
     });
     renderGradient();
 }
-const stepPreviewCss = (r: number, g: number, b: number): object => {
+const stepPreviewCss = (r: number, g: number, b: number): CSSProperties => {
     return {'background-color': `rgb(${r}, ${g}, ${b})`};
 }
 const deleteStep = (index: number) => {
