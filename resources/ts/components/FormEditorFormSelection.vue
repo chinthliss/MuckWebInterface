@@ -189,7 +189,7 @@ if (props.startExpanded) getFormList()
                     <div class="flex-grow-1  btn-group" role="group" aria-label="Name Filter">
                         <input type="text" class="form-control" id="nameFilter"
                                placeholder="Enter search term here"
-                               v-model="nameFilter" @input="nameFilterChanged"
+                               v-model="nameFilter" @input="nameFilterChanged(false)"
                         >
                     </div>
                 </div>
@@ -199,17 +199,17 @@ if (props.startExpanded) getFormList()
                     <div class="me-2 text-primary">Status Filter:</div>
                     <div class="flex-grow-1  btn-group" role="group" aria-label="Status Filter">
                         <input type="radio" class="btn-check" name="filter" id="filter_none" autocomplete="off"
-                               v-model="statusFilter" value="" @change="statusFilterChanged"
+                               v-model="statusFilter" value="" @change="statusFilterChanged(false)"
                         >
                         <label class="btn btn-outline-secondary" for="filter_none">All Forms</label>
 
                         <input type="radio" class="btn-check" name="filter" id="filter_review" autocomplete="off"
-                               v-model="statusFilter" value="Awaiting Review" @change="statusFilterChanged"
+                               v-model="statusFilter" value="Awaiting Review" @change="statusFilterChanged(false)"
                         >
                         <label class="btn btn-outline-secondary" for="filter_review">Waiting for Review</label>
 
                         <input type="radio" class="btn-check" name="filter" id="filter_revise" autocomplete="off"
-                               v-model="statusFilter" value="Revision Needed" @change="statusFilterChanged"
+                               v-model="statusFilter" value="Revision Needed" @change="statusFilterChanged(false)"
                         >
                         <label class="btn btn-outline-secondary" for="filter_revise">Revision Required </label>
 
