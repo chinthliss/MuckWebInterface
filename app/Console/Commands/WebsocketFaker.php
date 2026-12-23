@@ -35,11 +35,18 @@ class WebsocketFaker extends Command
     /**
      * Execute the console command.
      */
-    public function handle(): void
+    public function handle(): int
     {
+        $fakerPath = base_path('node_modules/@muckwebinterface/websocket-faker');
+        if (! is_file($fakerPath.'/index.mjs')) {
+            $this->error('Websocket faker is not installed. If this is a development environment, run `npm install` to install development dependencies.');
+
+            return self::FAILURE;
+        }
+
         $this->comment('Launching the server in node.');
 
-        $process = new Process(['node', 'index.mjs'], base_path('tools/websocket-faker'), [
+        $process = new Process(['node', 'index.mjs'], $fakerPath, [
             'MUCK_DATABASE' => json_encode(MuckDatabaseFaker::getDatabase())
         ]);
         $process->setTimeout(null);
@@ -52,5 +59,6 @@ class WebsocketFaker extends Command
             }
         });
 
+        return self::SUCCESS;
     }
 }
