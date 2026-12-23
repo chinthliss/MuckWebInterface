@@ -20,28 +20,24 @@ const props = defineProps<{
 const avatarWidth = props.avatarWidthIn ?? 384;
 const avatarHeight = props.avatarHeightIn ?? 640;
 
+type ColorSlotIDs = 'skin1' | 'skin2' | 'skin3' | 'hair' | 'eyes'
 
 type AvatarColorSlot = {
-    id: string,
+    id: ColorSlotIDs,
     slot: string,
     label: string
 }
 
-const colorSlots: Ref<AvatarColorSlot[]> = ref([
+const colorSlots: AvatarColorSlot[] = [
     {id: 'skin1', slot: 'fur', label: 'Primary Fur / Skin'},
     {id: 'skin2', slot: 'fur', label: 'Secondary Fur / Skin'},
     {id: 'skin3', slot: 'skin', label: 'Naughty Bits'},
     {id: 'hair', slot: 'hair', label: 'Hair'},
     {id: 'eyes', slot: 'eyes', label: 'Eyes'}
-]);
+];
 
-type AvatarColorSet = {
-    skin1?: string | null
-    skin2?: string | null
-    skin3?: string | null
-    hair?: string | null
-    eyes?: string | null
-}
+type AvatarColorSet = Partial<Record<ColorSlotIDs, string | null>>;
+
 type AvatarInstance = {
     colors: AvatarColorSet
     background: AvatarItemInstance | null
@@ -351,9 +347,10 @@ const itemCostOrStatus = (item: AvatarItem) => {
 const refreshPurchases = () => {
     // Collect a list of anything that requires purchasing
     purchases.value.gradients = {};
-    for (const color of colorSlots.value) {
-        let gradientId = avatar.value.colors[color.id];
-        let gradient = gradientId && gradients.value[gradientId];
+    for (const color of colorSlots) {
+        if (!avatar.value.colors[color.id]) continue;
+        let gradientId: string = <string>avatar.value.colors[color.id];
+        let gradient: string[] = gradients.value[gradientId];
         if (gradient) {
             if (gradient.indexOf(color.slot) === -1) {
                 if (!purchases.value.gradients[gradientId])
