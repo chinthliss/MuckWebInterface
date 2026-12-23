@@ -74,7 +74,7 @@ const app = createApp({});
  */
 
 Object.entries(import.meta.glob('./**/*.vue', {eager: true})).forEach(([path, definition]) => {
-    // Ignoring errors from the base laravel line here since not experienced enough to fix them
+    // Ignoring errors from the base Laravel line here since not experienced enough to fix them
     // @ts-ignore
     app.component(path.split('/').pop().replace(/\.\w+$/, ''), definition.default);
 });
