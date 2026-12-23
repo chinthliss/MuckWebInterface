@@ -1,4 +1,4 @@
-import Channel from './channel.mjs';
+import Channel from './channel';
 
 const SALVAGE_MARKET_CONFIG = {
     'waffle': {

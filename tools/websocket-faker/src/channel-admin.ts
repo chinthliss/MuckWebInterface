@@ -1,4 +1,4 @@
-import Channel from './channel.mjs';
+import Channel from './channel';
 
 export default class ChannelCharacter extends Channel {
     handlers = {

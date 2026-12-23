@@ -1,4 +1,4 @@
-import Channel from './channel.mjs';
+import Channel from './channel';
 
 const perksCatalogue = [
     {name: 'Perk 1', description: 'Description.', tags: ['vanity'], cost: 3},

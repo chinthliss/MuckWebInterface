@@ -2,14 +2,14 @@
  * This is an ugly muck websocket emulator to allow local development.
  */
 import {WebSocketServer} from 'ws';
-import Channel from "./channel.mjs";
-import ChannelCharacter from "./channel-character.mjs";
-import ChannelHelp from "./channel-help.mjs";
-import ChannelForms from "./channel-forms.mjs";
-import ChannelContribute from "./channel-contribute.mjs";
-import ChannelAdmin from "./channel-admin.mjs";
-import ChannelInfo from "./channel-info.mjs";
-import ChannelGear from "./channel-gear.mjs";
+import Channel from "./channel";
+import ChannelCharacter from "./channel-character";
+import ChannelHelp from "./channel-help";
+import ChannelForms from "./channel-forms";
+import ChannelContribute from "./channel-contribute";
+import ChannelAdmin from "./channel-admin";
+import ChannelInfo from "./channel-info";
+import ChannelGear from "./channel-gear";
 
 // A fake database to use for queries
 const database = process.env?.MUCK_DATABASE ? JSON.parse(process.env.MUCK_DATABASE) : null;
